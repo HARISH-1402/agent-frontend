@@ -46,15 +46,18 @@ export function Trigger({ appConfig, error = null, popupOpen, onToggle }: Trigge
         }}
         onClick={onToggle}
         className={cn(
-          'relative m-0 block size-12 p-0.5 drop-shadow-md',
-          'scale-100 transition-[scale] duration-300 hover:scale-105 focus:scale-105',
-          'fixed right-4 bottom-4 z-50'
+          'relative m-0 block h-14 w-14 p-1',
+          'rounded-full',
+          'bg-gradient-to-r from-purple-600 to-blue-500',
+          'shadow-[0_0_18px_rgba(124,58,237,0.6)]',
+          'scale-100 transition-all duration-300 hover:scale-110',
+          'fixed right-6 bottom-6 z-50 border-0'
         )}
       >
         {/* ring */}
         <motion.div
           className={cn(
-            'absolute inset-0 z-10 rounded-full transition-colors',
+            'absolute inset-0 z-10 rounded-full bg-transparent',
             !popupOpen && 'bg-fgAccent',
             !error &&
               isAgentConnecting &&
@@ -65,7 +68,7 @@ export function Trigger({ appConfig, error = null, popupOpen, onToggle }: Trigge
         {/* icon */}
         <div
           className={cn(
-            'relative z-20 grid size-11 place-items-center rounded-full transition-colors',
+            'relative z-20 grid h-[50px] w-[50px] place-items-center rounded-full bg-black/20 backdrop-blur-md',
             !popupOpen && 'bg-fgAccent',
             !error && isAgentConnecting && 'bg-bg1',
             (isAgentConnected || (error && popupOpen)) && 'bg-destructive'
@@ -80,24 +83,7 @@ export function Trigger({ appConfig, error = null, popupOpen, onToggle }: Trigge
                 exit={{ opacity: 0, y: popupOpen ? 20 : -20 }}
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
               >
-                {appConfig.logo ? (
-                  // Custom logo: render as <img> to preserve original colors
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={appConfig.logo}
-                    alt={`${appConfig.companyName || 'LiveKit'}`}
-                    className="size-5 rounded-sm object-contain"
-                  />
-                ) : (
-                  // Default LiveKit mark: use CSS mask for single-color treatment
-                  <div
-                    className="bg-bg1 size-5"
-                    style={{
-                      maskImage: 'url(/lk-logo.svg)',
-                      maskSize: 'contain',
-                    }}
-                  />
-                )}
+                <div className="text-xl text-white">🤖</div>
               </motion.div>
             )}
             {(isAgentConnecting || (error && popupOpen)) && (
@@ -133,6 +119,7 @@ export function Trigger({ appConfig, error = null, popupOpen, onToggle }: Trigge
           </AnimatePresence>
         </div>
       </AnimatedButton>
+      z
     </AnimatePresence>
   );
 }

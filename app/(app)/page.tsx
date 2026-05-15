@@ -1,11 +1,15 @@
-import { ApplyThemeScript } from '@/components/theme-toggle';
-import WelcomeDynamic from '@/components/welcome-dynamic';
+'use client';
+
+import Script from 'next/script';
 
 export default function Page() {
   return (
-    <div className="bg-background">
-      <ApplyThemeScript />
-      <WelcomeDynamic />
-    </div>
+    <main className="h-screen w-screen bg-black">
+      <Script
+        src="/embed-popup.js"
+        data-lk-sandbox-id="localhost:3000"
+        strategy="afterInteractive"
+      />
+    </main>
   );
 }
