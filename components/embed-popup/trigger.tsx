@@ -15,7 +15,7 @@ interface TriggerProps {
   onToggle: () => void;
 }
 
-export function Trigger({ appConfig, error = null, popupOpen, onToggle }: TriggerProps) {
+export function Trigger({ error = null, popupOpen, onToggle }: TriggerProps) {
   const { state: agentState } = useVoiceAssistant();
 
   const isAgentConnecting =
@@ -119,7 +119,6 @@ export function Trigger({ appConfig, error = null, popupOpen, onToggle }: Trigge
           </AnimatePresence>
         </div>
       </AnimatedButton>
-      z
     </AnimatePresence>
   );
 }
